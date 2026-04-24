@@ -63,6 +63,15 @@
     </div>
   </div>
 
+  <div id="hi5shutdown" class="hi5shutdown">
+    <div class="hi5shutdown-sheet">
+      <div id="hi5shutdownTitle" class="hi5shutdown-title"></div>
+      <div class="hi5shutdown-body">제작사의 사정으로 5월 31일까지만 운영하고 종료될 예정이에요.</div>
+      <div id="hi5shutdownContact" class="hi5shutdown-contact">문의하기 &gt;</div>
+      <button id="hi5shutdownConfirm" class="hi5shutdown-confirm">확인했어요</button>
+    </div>
+  </div>
+
   <!-- <textarea id="retView" style="width: 100%; height: 100vh; margin-top: 50px;  position: fixed; z-index: 999;">
 </textarea> -->
   <!-- Hi5Games end -->
@@ -73,7 +82,48 @@
 <script type="text/javascript">
   /* Do not edit - hi5-config */
   const hi5GameId = "38AgeOfSolitaire";
+  const hi5GameName = "에이지 오브 솔리테어";
+  const hi5ContactEmail = "cs@stickyhands.kr";
   /* End hi5-config */
+
+  // 서비스 종료 안내 팝업
+  const shutdownNotice = {
+    gameName: hi5GameName,
+    contactEmail: hi5ContactEmail
+  };
+
+  function showShutdownPopup() {
+    const popup = document.getElementById("hi5shutdown");
+    const title = document.getElementById("hi5shutdownTitle");
+    const contact = document.getElementById("hi5shutdownContact");
+    const confirm = document.getElementById("hi5shutdownConfirm");
+    if (!popup || !title || !contact || !confirm) return;
+
+    title.textContent = shutdownNotice.gameName + "이(가) 곧 종료돼요";
+
+    contact.onclick = function () {
+      const subject = encodeURIComponent("[" + shutdownNotice.gameName + "] 서비스 종료 문의");
+      const body =
+        "※ 문의 유형 (환불/탈퇴/기타):\n" +
+        "※ 가입 이메일:\n" +
+        "※ 결제 영수증 번호(환불 시):\n\n" +
+        "문의 내용:";
+      window.location.href = "mailto:" + shutdownNotice.contactEmail +
+        "?subject=" + subject + "&body=" + encodeURIComponent(body);
+    };
+
+    confirm.onclick = function () {
+      popup.classList.remove("show");
+    };
+
+    popup.classList.add("show");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", showShutdownPopup);
+  } else {
+    showShutdownPopup();
+  }
 
   // Egret 게임 로더 초기화
   EgretLoader.init(hi5GameId)
